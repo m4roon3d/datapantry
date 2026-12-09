@@ -736,7 +736,7 @@ function mergeRecent(a, b){
 const Store = {
   mode: "local", db: null, uid: null,
   read(k, d){ try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v ?? d; } catch { return d; } },
-  write(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  write(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } },
   loadLocal(){
     saved = this.read(LS_KEY, []);
     edits = this.read(LS_EDITS, {});
@@ -744,7 +744,7 @@ const Store = {
     versions = this.read(LS_VERS, {});
     meta = normMeta(this.read(LS_META, null) || { tested: this.read(LS_TESTED, {}) });
   },
-  persistLocal(){ this.write(LS_KEY, saved); this.write(LS_EDITS, edits); this.write(LS_META, meta); this.write(LS_PLAY, playbooks); this.write(LS_VERS, versions); },
+  persistLocal(){ return [this.write(LS_KEY, saved), this.write(LS_EDITS, edits), this.write(LS_META, meta), this.write(LS_PLAY, playbooks), this.write(LS_VERS, versions)].every(Boolean); },
   coll(){ return this.db.collection("data/users/" + this.uid); },
   async init(){
     if (!window.claude?.use) return;
@@ -3872,29 +3872,39 @@ async function importPantry(x){
   } else {
     saved = [...bySaved.values()].sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
     edits = E; playbooks = [...P.values()].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)); versions = V; meta = M;
-    Store.persistLocal(); renderAll(true);
+    const ok = Store.persistLocal(); renderAll(true);
+    if (!ok) throw new Error("this browser's storage is full, so the import will be lost when you reload. Remove some recipes or use another browser.");
   }
   return n;
 }
 function renderMoveBox(){
   const host = $("#movebox"); if (!host) return;
   host.innerHTML = `<p class="mvh"><strong>Move your pantry</strong> Export everything you've kept (recipes, your versions, notes, playbooks, pins, Tested marks) to a file, and import it into ${typeof APP_MODE !== "undefined" && APP_MODE ? "the claude.ai version or another browser" : "the GitHub Pages app or another device"}. Importing adds and updates; it never deletes.</p>
-    <div class="actions mvacts"><button type="button" class="iconbtn mv-exp">${dl ? "Export pantry" : "Copy pantry export"}</button>
-    <label class="iconbtn mv-imp" for="mv-file">Import pantry<input type="file" id="mv-file" accept=".json,application/json" hidden></label>
+    <div class="actions mvacts">${dl ? '<button type="button" class="iconbtn mv-exp">Export pantry (file)</button>' : ""}<button type="button" class="iconbtn mv-copy">Copy pantry export</button>
+    <label class="iconbtn mv-imp" for="mv-file">Import pantry (file)<input type="file" id="mv-file" hidden></label>
     <button type="button" class="iconbtn mv-paste">Paste an export</button></div>
+    <p class="fine">On a phone, copy and paste is the easiest way: <strong>Copy pantry export</strong> here, then <strong>Paste an export</strong> in the other copy.</p>
     <textarea class="mv-text" rows="3" hidden placeholder="Paste the export text here" aria-label="Pantry export text"></textarea>
     <p class="status mv-st" aria-live="polite"></p>`;
-  const st = host.querySelector(".mv-st");
+  const st = host.querySelector(".mv-st"), ta = host.querySelector(".mv-text");
   const done = async text => {
     st.classList.remove("err"); st.textContent = "Importing…";
     try {
       const c = await importPantry(JSON.parse(text));
-      st.textContent = `Imported ${c.recipes} recipe${c.recipes === 1 ? "" : "s"}, ${c.edits} of your versions or notes, ${c.playbooks} playbook${c.playbooks === 1 ? "" : "s"} and ${c.versions} added version${c.versions === 1 ? "" : "s"}. Pins, Tested marks and use counts were merged.`;
+      const total = allRecipes().length;
+      st.textContent = (c.recipes + c.edits + c.playbooks + c.versions === 0 ? "Nothing new: everything in that export is already here. " :
+        `Imported ${c.recipes} recipe${c.recipes === 1 ? "" : "s"}, ${c.edits} of your versions or notes, ${c.playbooks} playbook${c.playbooks === 1 ? "" : "s"} and ${c.versions} added version${c.versions === 1 ? "" : "s"}. `) + `Your pantry now has ${total} recipes.`;
+      ta.value = ""; ta.hidden = true; host.querySelector(".mv-paste").textContent = "Paste an export";
     } catch (e) { st.textContent = "Couldn't import: " + (e instanceof SyntaxError ? "that isn't valid JSON." : e.message); st.classList.add("err"); }
   };
-  host.querySelector(".mv-exp").addEventListener("click", e => { const x = exportPantry(e.currentTarget); st.classList.remove("err"); st.textContent = `${dl ? "Exported" : "Copied"} ${x.saved.length} recipes and ${x.playbooks.length} playbooks.`; });
+  host.querySelector(".mv-exp")?.addEventListener("click", e => { const x = exportPantry(e.currentTarget); st.classList.remove("err"); st.textContent = `Saved ${x.saved.length} recipes and ${x.playbooks.length} playbooks to data_pantry_backup_${new Date().toISOString().slice(0, 10)}.json in your downloads.`; });
+  host.querySelector(".mv-copy").addEventListener("click", async e => {
+    const x = pantrySnapshot(), text = JSON.stringify(x);
+    st.classList.remove("err");
+    try { await navigator.clipboard.writeText(text); st.textContent = `Copied ${x.saved.length} recipes and ${x.playbooks.length} playbooks. Now open the other copy and use Paste an export.`; }
+    catch { copyText(text, e.currentTarget, null); st.textContent = `Copied ${x.saved.length} recipes. If pasting doesn't work, use Export pantry (file).`; }
+  });
   host.querySelector("#mv-file").addEventListener("change", async e => { const f = e.target.files[0]; if (f) done(await f.text()); e.target.value = ""; });
-  const ta = host.querySelector(".mv-text");
   host.querySelector(".mv-paste").addEventListener("click", e => {
     if (ta.hidden) { ta.hidden = false; ta.focus(); e.currentTarget.textContent = "Import the pasted text"; return; }
     if (ta.value.trim()) done(ta.value.trim());
