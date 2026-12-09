@@ -1,0 +1,295 @@
+{
+ "checkedAt": 1796818845882,
+ "env": {
+  "python": "3.12.16",
+  "pandas": "3.1.2",
+  "polars": "2.2.0",
+  "scikit_learn": "1.9.1",
+  "duckdb": "2.0.1",
+  "pyspark": "4.2.0"
+ },
+ "total": 56,
+ "passed": 56,
+ "results": {
+  "b01|main": {
+   "status": "pass",
+   "title": "Validate an incoming file against a schema",
+   "label": "main"
+  },
+  "b01|Polars": {
+   "status": "pass",
+   "title": "Validate an incoming file against a schema",
+   "label": "Polars"
+  },
+  "b02|main": {
+   "status": "pass",
+   "title": "Load a large CSV into a database in chunks",
+   "label": "main"
+  },
+  "b03|main": {
+   "status": "pass",
+   "title": "Incremental load with a watermark table",
+   "label": "main"
+  },
+  "b04|main": {
+   "status": "pass",
+   "title": "Upsert a DataFrame into Postgres",
+   "label": "main"
+  },
+  "b04|SQL": {
+   "status": "pass",
+   "title": "Upsert a DataFrame into Postgres",
+   "label": "SQL"
+  },
+  "b04|SQL MERGE": {
+   "status": "pass",
+   "title": "Upsert a DataFrame into Postgres",
+   "label": "SQL MERGE"
+  },
+  "b05|main": {
+   "status": "pass",
+   "title": "SCD Type 2 merge on Delta Lake",
+   "label": "main"
+  },
+  "b05|SQL": {
+   "status": "pass",
+   "title": "SCD Type 2 merge on Delta Lake",
+   "label": "SQL"
+  },
+  "b06|main": {
+   "status": "pass",
+   "title": "Retry decorator with exponential backoff",
+   "label": "main"
+  },
+  "b07|main": {
+   "status": "pass",
+   "title": "Extract every page from a REST API",
+   "label": "main"
+  },
+  "b08|main": {
+   "status": "pass",
+   "title": "Keep the latest record per key",
+   "label": "main"
+  },
+  "b08|pandas": {
+   "status": "pass",
+   "title": "Keep the latest record per key",
+   "label": "pandas"
+  },
+  "b08|Polars": {
+   "status": "pass",
+   "title": "Keep the latest record per key",
+   "label": "Polars"
+  },
+  "b08|SQL": {
+   "status": "pass",
+   "title": "Keep the latest record per key",
+   "label": "SQL"
+  },
+  "b09|main": {
+   "status": "pass",
+   "title": "Read every file under an S3 prefix",
+   "label": "main"
+  },
+  "b10|main": {
+   "status": "pass",
+   "title": "Data quality report: uniques, nulls, ranges",
+   "label": "main"
+  },
+  "b10|Polars": {
+   "status": "pass",
+   "title": "Data quality report: uniques, nulls, ranges",
+   "label": "Polars"
+  },
+  "b10|PySpark": {
+   "status": "pass",
+   "title": "Data quality report: uniques, nulls, ranges",
+   "label": "PySpark"
+  },
+  "b10|SQL": {
+   "status": "pass",
+   "title": "Data quality report: uniques, nulls, ranges",
+   "label": "SQL"
+  },
+  "b11|main": {
+   "status": "pass",
+   "title": "Read a messy multi-sheet Excel workbook",
+   "label": "main"
+  },
+  "b12|main": {
+   "status": "pass",
+   "title": "Clean column names to snake_case",
+   "label": "main"
+  },
+  "b13|main": {
+   "status": "pass",
+   "title": "Parse dates that arrive in mixed formats",
+   "label": "main"
+  },
+  "b13|Polars": {
+   "status": "pass",
+   "title": "Parse dates that arrive in mixed formats",
+   "label": "Polars"
+  },
+  "b14|main": {
+   "status": "pass",
+   "title": "Pivot with totals and percentage share",
+   "label": "main"
+  },
+  "b14|Polars": {
+   "status": "pass",
+   "title": "Pivot with totals and percentage share",
+   "label": "Polars"
+  },
+  "b14|SQL": {
+   "status": "pass",
+   "title": "Pivot with totals and percentage share",
+   "label": "SQL"
+  },
+  "b15|main": {
+   "status": "pass",
+   "title": "Month-over-month and year-over-year growth",
+   "label": "main"
+  },
+  "b15|Polars": {
+   "status": "pass",
+   "title": "Month-over-month and year-over-year growth",
+   "label": "Polars"
+  },
+  "b15|PySpark": {
+   "status": "pass",
+   "title": "Month-over-month and year-over-year growth",
+   "label": "PySpark"
+  },
+  "b15|SQL": {
+   "status": "pass",
+   "title": "Month-over-month and year-over-year growth",
+   "label": "SQL"
+  },
+  "b16|main": {
+   "status": "pass",
+   "title": "Top N rows per group",
+   "label": "main"
+  },
+  "b16|Polars": {
+   "status": "pass",
+   "title": "Top N rows per group",
+   "label": "Polars"
+  },
+  "b16|PySpark": {
+   "status": "pass",
+   "title": "Top N rows per group",
+   "label": "PySpark"
+  },
+  "b16|SQL": {
+   "status": "pass",
+   "title": "Top N rows per group",
+   "label": "SQL"
+  },
+  "b17|main": {
+   "status": "pass",
+   "title": "Monthly cohort retention table",
+   "label": "main"
+  },
+  "b17|Polars": {
+   "status": "pass",
+   "title": "Monthly cohort retention table",
+   "label": "Polars"
+  },
+  "b17|SQL": {
+   "status": "pass",
+   "title": "Monthly cohort retention table",
+   "label": "SQL"
+  },
+  "b18|main": {
+   "status": "pass",
+   "title": "Fuzzy-match names across two tables",
+   "label": "main"
+  },
+  "b19|main": {
+   "status": "pass",
+   "title": "Export several DataFrames to one formatted Excel",
+   "label": "main"
+  },
+  "b20|main": {
+   "status": "pass",
+   "title": "Quick profile of a DataFrame",
+   "label": "main"
+  },
+  "b20|Polars": {
+   "status": "pass",
+   "title": "Quick profile of a DataFrame",
+   "label": "Polars"
+  },
+  "b21|main": {
+   "status": "pass",
+   "title": "Stratified split and a baseline score",
+   "label": "main"
+  },
+  "b22|main": {
+   "status": "pass",
+   "title": "Preprocessing pipeline with ColumnTransformer",
+   "label": "main"
+  },
+  "b23|main": {
+   "status": "pass",
+   "title": "Lag and rolling features for time series",
+   "label": "main"
+  },
+  "b23|Polars": {
+   "status": "pass",
+   "title": "Lag and rolling features for time series",
+   "label": "Polars"
+  },
+  "b23|PySpark": {
+   "status": "pass",
+   "title": "Lag and rolling features for time series",
+   "label": "PySpark"
+  },
+  "b24|main": {
+   "status": "pass",
+   "title": "Cross-validate with several metrics",
+   "label": "main"
+  },
+  "b25|main": {
+   "status": "pass",
+   "title": "Classification report and confusion matrix",
+   "label": "main"
+  },
+  "b26|main": {
+   "status": "pass",
+   "title": "Tune the decision threshold for imbalance",
+   "label": "main"
+  },
+  "b27|main": {
+   "status": "pass",
+   "title": "Flag outliers with IQR and z-score",
+   "label": "main"
+  },
+  "b27|Polars": {
+   "status": "pass",
+   "title": "Flag outliers with IQR and z-score",
+   "label": "Polars"
+  },
+  "b27|SQL": {
+   "status": "pass",
+   "title": "Flag outliers with IQR and z-score",
+   "label": "SQL"
+  },
+  "b28|main": {
+   "status": "pass",
+   "title": "Permutation feature importance",
+   "label": "main"
+  },
+  "b29|main": {
+   "status": "pass",
+   "title": "Walk-forward validation with TimeSeriesSplit",
+   "label": "main"
+  },
+  "b30|main": {
+   "status": "pass",
+   "title": "Save and load a model with metadata",
+   "label": "main"
+  }
+ }
+}
