@@ -1,0 +1,47 @@
+name: Deploy to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Monthly health check"]   # its commit is made by the Actions bot, which doesn't trigger push workflows
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check the page's scripts parse
+        run: |
+          python3 - <<'PY'
+          import re, subprocess
+          s = open("index.html", encoding="utf-8").read()
+          open("/tmp/main.js", "w").write(re.findall(r"<script>([\s\S]*?)</script>", s)[-1])
+          open("/tmp/worker.js", "w").write(re.search(r'<script type="text/plain" id="py-worker">([\s\S]*?)</script>', s).group(1))
+          for f in ("/tmp/main.js", "/tmp/worker.js"):
+              subprocess.run(["node", "--check", f], check=True)
+          PY
+      - uses: actions/configure-pages@v5
+      - name: Collect the site files
+        run: |
+          mkdir -p _site
+          cp -r index.html py picks _site/
+          [ -f health.json ] && cp health.json _site/ || true
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
